@@ -136,7 +136,7 @@ Decision Matrix:
 - Confusion patterns
 
 ### 6. Enhanced Main Script ✓
-**File:** `main_enhanced.py`
+**File:** `main.py`
 - Integrated evaluation
 - Performance metrics
 - Error analysis
@@ -146,9 +146,9 @@ Decision Matrix:
 
 ## How to Demonstrate These Enhancements
 
-### 1. Run Enhanced Evaluation
+### 1. Run Main Evaluation
 ```bash
-python main_enhanced.py
+python main.py
 ```
 
 **Shows:**
@@ -194,12 +194,18 @@ All enhancements are:
 2. `benchmark.py` - Performance benchmarking
 3. `email_classifier_ca/config.py` - Configuration
 4. `email_classifier_ca/error_analyzer.py` - Error analysis
-5. `main_enhanced.py` - Integrated demonstration
+5. `main.py` - Integrated demonstration
 
 **Updated Files:**
 1. `docs/CA_REPORT.md` - Enhanced with critical analysis
 2. `email_classifier_ca/__init__.py` - Export new utilities
 3. `README.md` - Updated with new features
+
+**Renamed Files:**
+- `main_enhanced.py` → `main.py`
+- `main_chained.py` → `run_chained.py`
+- `main_hierarchical.py` → `run_hierarchical.py`
+- `main_comparison.py` → `run_comparison.py`
 
 **Git Commits:**
 - All changes committed with clear messages
@@ -233,10 +239,10 @@ ls -la docs/ARCHITECTURE_ANALYSIS.md
 ls -la benchmark.py
 ls -la email_classifier_ca/config.py
 ls -la email_classifier_ca/error_analyzer.py
-ls -la main_enhanced.py
+ls -la main.py
 
-# Run enhanced evaluation
-python main_enhanced.py
+# Run main evaluation
+python main.py
 
 # Run benchmark
 python benchmark.py

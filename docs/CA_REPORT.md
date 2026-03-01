@@ -254,19 +254,16 @@
 
 ## Usage
 
-### Running Chained Multi-Output
+### Running Main Evaluation
 ```bash
-python main_chained.py
+python main.py
 ```
 
-### Running Hierarchical Modeling
+### Running Individual Designs
 ```bash
-python main_hierarchical.py
-```
-
-### Running Comparison
-```bash
-python main_comparison.py
+python run_chained.py
+python run_hierarchical.py
+python run_comparison.py
 ```
 
 ### Running Tests

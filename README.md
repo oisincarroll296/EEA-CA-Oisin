@@ -30,29 +30,17 @@ pip install -r requirements.txt
 
 ## Quick Start
 
-### Run Enhanced Evaluation (Recommended)
+### Run Main Evaluation (Recommended)
 ```bash
-python main_enhanced.py
+python main.py
 ```
-This runs both designs with:
-- Performance benchmarking
-- Error analysis
-- Critical comparison
-- Recommendations
+Comprehensive evaluation with performance metrics and error analysis.
 
-### Run Chained Multi-Output Classifier
+### Run Individual Designs
 ```bash
-python main_chained.py
-```
-
-### Run Hierarchical Classifier
-```bash
-python main_hierarchical.py
-```
-
-### Compare Both Approaches
-```bash
-python main_comparison.py
+python run_chained.py        # Design Decision 1
+python run_hierarchical.py   # Design Decision 2
+python run_comparison.py     # Compare both
 ```
 
 ### Performance Benchmarking
@@ -118,10 +106,10 @@ CA/
 │   ├── CA_REPORT.md             # Full report with sketches
 │   └── ARCHITECTURE_ANALYSIS.md # Critical trade-offs analysis
 │
-├── main_enhanced.py             # Enhanced evaluation (recommended)
-├── main_chained.py              # Run chained classifier
-├── main_hierarchical.py         # Run hierarchical classifier
-├── main_comparison.py           # Compare both approaches
+├── main.py                      # Main evaluation (recommended)
+├── run_chained.py               # Run chained classifier
+├── run_hierarchical.py          # Run hierarchical classifier
+├── run_comparison.py            # Compare both approaches
 ├── benchmark.py                 # Performance benchmarking
 ├── run_tests.py                 # Test runner
 ├── requirements.txt             # Dependencies
