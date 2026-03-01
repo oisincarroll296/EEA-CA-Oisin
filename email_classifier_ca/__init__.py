@@ -4,6 +4,8 @@ from .feature_extractor import FeatureExtractor
 from .model_data import MultiLabelModelData
 from .chained_classifier import ChainedMultiOutputClassifier
 from .hierarchical_classifier import HierarchicalClassifier
+from .config import Config
+from .error_analyzer import ErrorAnalyzer
 
 __version__ = '2.0.0'
 __all__ = [
@@ -12,5 +14,7 @@ __all__ = [
     'FeatureExtractor',
     'MultiLabelModelData',
     'ChainedMultiOutputClassifier',
-    'HierarchicalClassifier'
+    'HierarchicalClassifier',
+    'Config',
+    'ErrorAnalyzer'
 ]

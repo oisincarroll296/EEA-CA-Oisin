@@ -17,6 +17,10 @@ This project implements and compares two design decisions for multi-label classi
 - Two distinct architectural approaches
 - Full test coverage
 - Performance comparison tools
+- **Error analysis utilities**
+- **Configuration management**
+- **Critical trade-offs analysis**
+- **Academic references and grounding**
 
 ## Installation
 
@@ -25,6 +29,16 @@ pip install -r requirements.txt
 ```
 
 ## Quick Start
+
+### Run Enhanced Evaluation (Recommended)
+```bash
+python main_enhanced.py
+```
+This runs both designs with:
+- Performance benchmarking
+- Error analysis
+- Critical comparison
+- Recommendations
 
 ### Run Chained Multi-Output Classifier
 ```bash
@@ -39,6 +53,11 @@ python main_hierarchical.py
 ### Compare Both Approaches
 ```bash
 python main_comparison.py
+```
+
+### Performance Benchmarking
+```bash
+python benchmark.py
 ```
 
 ### Run Tests
@@ -96,11 +115,14 @@ CA/
 │   └── test_hierarchical_classifier.py
 │
 ├── docs/                         # Documentation
-│   └── CA_REPORT.md             # Full report with sketches
+│   ├── CA_REPORT.md             # Full report with sketches
+│   └── ARCHITECTURE_ANALYSIS.md # Critical trade-offs analysis
 │
+├── main_enhanced.py             # Enhanced evaluation (recommended)
 ├── main_chained.py              # Run chained classifier
 ├── main_hierarchical.py         # Run hierarchical classifier
 ├── main_comparison.py           # Compare both approaches
+├── benchmark.py                 # Performance benchmarking
 ├── run_tests.py                 # Test runner
 ├── requirements.txt             # Dependencies
 └── AppGallery.csv              # Dataset
