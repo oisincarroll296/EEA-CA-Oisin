@@ -22,21 +22,22 @@ class MultiLabelModelData:
         self.y_type4_test = None
     
     def prepare_splits(self):
-        X_good, y2_good, y3_good, y4_good = self._filter_imbalanced()
+        X_filtered, y2_filtered, y3_filtered, y4_filtered = self._filter_small_classes()
         
         self.X_train, self.X_test, self.y_type2_train, self.y_type2_test, \
         self.y_type3_train, self.y_type3_test, self.y_type4_train, self.y_type4_test = \
             train_test_split(
-                X_good, y2_good, y3_good, y4_good,
+                X_filtered, y2_filtered, y3_filtered, y4_filtered,
                 test_size=self.test_size,
                 random_state=self.random_state
             )
         
         return self
     
-    def _filter_imbalanced(self, min_samples=3):
+    def _filter_small_classes(self, min_samples=3):
         y2_series = pd.Series(self.y_type2)
-        valid_classes = y2_series.value_counts()[y2_series.value_counts() >= min_samples].index
+        class_counts = y2_series.value_counts()
+        valid_classes = class_counts[class_counts >= min_samples].index
         mask = y2_series.isin(valid_classes)
         
         return (
