@@ -6,6 +6,7 @@ from .chained_classifier import ChainedMultiOutputClassifier
 from .hierarchical_classifier import HierarchicalClassifier
 from .config import Config
 from .error_analyzer import ErrorAnalyzer
+from .visualizer import Visualizer
 
 __version__ = '2.0.0'
 __all__ = [
@@ -16,5 +17,6 @@ __all__ = [
     'ChainedMultiOutputClassifier',
     'HierarchicalClassifier',
     'Config',
-    'ErrorAnalyzer'
+    'ErrorAnalyzer',
+    'Visualizer'
 ]

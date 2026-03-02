@@ -41,6 +41,10 @@ stanza_resources/
 *.csv
 *.txt
 *.pdf
+
+# Results
+results/
+*.png
 *.pdf
 *.txt
 *.csv

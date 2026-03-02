@@ -1,8 +1,8 @@
 from email_classifier_ca import (
     DataLoader, TextPreprocessor, FeatureExtractor,
-    MultiLabelModelData, ChainedMultiOutputClassifier, HierarchicalClassifier
+    MultiLabelModelData, ChainedMultiOutputClassifier, HierarchicalClassifier,
+    ErrorAnalyzer, Visualizer
 )
-from email_classifier_ca.error_analyzer import ErrorAnalyzer
 import time
 import numpy as np
 
@@ -101,7 +101,40 @@ def main():
     
     print(f"\nModel Complexity:")
     print(f"  Chained: 1 model")
-    print(f"  Hierarchical: {1 + len(hierarchical.type2_nodes) + len(hierarchical.type3_nodes)} models")
+    hierarchical_count = 1 + len(hierarchical.type2_nodes) + len(hierarchical.type3_nodes)
+    print(f"  Hierarchical: {hierarchical_count} models")
+    
+    print("\n" + "="*80)
+    print("GENERATING VISUALIZATIONS")
+    print("="*80)
+    
+    viz = Visualizer()
+    
+    viz.plot_accuracy_comparison(chained_results, hierarchical_results)
+    
+    metrics = {
+        'Chained Training Time': chained_train_time,
+        'Hierarchical Training Time': hierarchical_train_time,
+        'Chained Prediction Time': chained_pred_time,
+        'Hierarchical Prediction Time': hierarchical_pred_time
+    }
+    viz.plot_performance_comparison(metrics)
+    
+    viz.plot_model_complexity(1, hierarchical_count)
+    
+    viz.plot_confusion_matrix(
+        model_data.y_type2_test,
+        y_pred_type2,
+        'Chained Classifier - Type 2 Confusion Matrix',
+        'confusion_matrix_chained.png'
+    )
+    
+    viz.plot_confusion_matrix(
+        model_data.y_type2_test,
+        y_pred_hier_type2,
+        'Hierarchical Classifier - Type 2 Confusion Matrix',
+        'confusion_matrix_hierarchical.png'
+    )
     
     print("\n" + "="*80)
     print("CRITICAL ANALYSIS SUMMARY")
@@ -124,6 +157,16 @@ def main():
         print("  → Chained Multi-Output performs better for this dataset")
     else:
         print("  → Hierarchical Modeling performs better for this dataset")
+    
+    print("\n" + "="*80)
+    print("RESULTS SAVED")
+    print("="*80)
+    print("\nVisualizations saved in: results/")
+    print("  - accuracy_comparison.png")
+    print("  - performance_comparison.png")
+    print("  - model_complexity.png")
+    print("  - confusion_matrix_chained.png")
+    print("  - confusion_matrix_hierarchical.png")
     
     print("\nFor detailed analysis, see:")
     print("  - docs/ARCHITECTURE_ANALYSIS.md")
