@@ -36,3 +36,11 @@ ENV/
 *.swo
 
 stanza_resources/
+
+# Data files
+*.csv
+*.txt
+*.pdf
+*.pdf
+*.txt
+*.csv
